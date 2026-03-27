@@ -1,0 +1,105 @@
+@model PowerTestTask.Models.WeatherIndexViewModel
+@using PowerTestTask.Helpers
+@using PowerTestTask.Models
+@{
+    ViewBag.Title = "Погода";
+}
+
+<div class="weather-shell">
+    @if (!Model.IsSuccess)
+    {
+        <div class="weather-state-card">
+            <div class="row">
+                <div class="col-sm-8">
+                    <h2 class="weather-error-title">Не удалось получить информацию о прогнозе</h2>
+                    <p class="weather-muted mb-0">@Model.ErrorMessage</p>
+                </div>
+                <div class="col-sm-4 text-right">
+                    @Html.ActionLink("Повторить запрос", "Index", "Home", null, new { @class = "btn btn-default btn-lg" })
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        WeatherPageViewModel page = Model.Page;
+
+        <section class="weather-hero">
+            <div class="weather-hero-body">
+                <div class="row">
+                    <div class="col-md-7">
+                        <p class="weather-kicker">Сейчас в городе</p>
+                        <h1 class="weather-title">@page.Location.DisplayName</h1>
+                        <p class="weather-subtitle">@page.Location.RegionLine</p>
+                        <p class="weather-muted small mb-0">Местное время: @page.Location.LocalTimeLabel</p>
+                        <p class="weather-muted small mb-0">Обновлено: @page.Current.LastUpdatedLabel</p>
+                    </div>
+                    <div class="col-md-5 text-right-md">
+                        <div class="weather-current-block">
+                            <img src="@page.Current.ConditionIconUrl" class="weather-hero-icon" alt="@page.Current.ConditionDescription" />
+                            <div class="weather-current-text">
+                                <div class="weather-temp-big">@WeatherFormatHelper.FormatCelsius(page.Current.TemperatureCelsius)</div>
+                                <div class="weather-muted">Ощущается как @WeatherFormatHelper.FormatCelsius(page.Current.FeelsLikeCelsius)</div>
+                                <div class="weather-condition-line">@page.Current.ConditionDescription</div>
+                            </div>
+                        </div>
+                        <div class="row weather-metrics-row">
+                            <div class="col-xs-6">
+                                <div class="weather-metric">
+                                    <span class="weather-metric-label">Влажность</span>
+                                    <span class="weather-metric-value">@page.Current.HumidityPercent %</span>
+                                </div>
+                            </div>
+                            <div class="col-xs-6">
+                                <div class="weather-metric">
+                                    <span class="weather-metric-label">Ветер</span>
+                                    <span class="weather-metric-value">@WeatherFormatHelper.FormatWindKilometersPerHour(page.Current.WindKilometersPerHour)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="weather-section">
+            <div class="clearfix weather-section-head">
+                <h2 class="weather-section-title pull-left">Почасовой прогноз</h2>
+                <span class="weather-muted pull-right hidden-xs">сегодня (остаток) и завтра</span>
+            </div>
+            <div class="weather-hourly-scroll">
+                @foreach (HourlyWeatherViewModel hour in page.Hourly)
+                {
+                    <div class="weather-hour-card">
+                        <div class="weather-muted weather-hour-date">@hour.DateLabel</div>
+                        <div class="weather-hour-clock">@hour.ClockLabel</div>
+                        <img src="@hour.ConditionIconUrl" alt="@hour.ConditionDescription" />
+                        <div class="weather-hour-temp">@WeatherFormatHelper.FormatCelsius(hour.TemperatureCelsius)</div>
+                        <div class="weather-muted weather-hour-condition" title="@hour.ConditionDescription">@hour.ConditionDescription</div>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section class="weather-section">
+            <h2 class="weather-section-title">Три дня</h2>
+            <div class="row">
+                @foreach (ForecastDayViewModel day in page.ForecastThreeDays)
+                {
+                    <div class="col-md-4 col-sm-6 weather-forecast-column">
+                        <div class="weather-day-card">
+                            <div class="weather-day-heading">@day.DateLabel</div>
+                            <div class="weather-day-row">
+                                <img src="@day.ConditionIconUrl" alt="@day.ConditionDescription" />
+                                <div>
+                                    <div class="weather-day-temps">@WeatherFormatHelper.FormatCelsius(day.MaxTemperatureCelsius) / @WeatherFormatHelper.FormatCelsius(day.MinTemperatureCelsius)</div>
+                                    <div class="weather-muted weather-day-condition">@day.ConditionDescription</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+</div>
