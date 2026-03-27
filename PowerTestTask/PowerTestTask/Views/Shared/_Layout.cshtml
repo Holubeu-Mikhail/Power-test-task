@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title — PowerTestTask</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="~/Content/Site.css" />
+    <link rel="stylesheet" href="~/Content/weather.css" />
+</head>
+<body class="weather-body">
+    <nav class="navbar navbar-default weather-nav">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <span class="navbar-brand">PowerTestTask</span>
+            </div>
+            <p class="navbar-text navbar-right hidden-xs weather-nav-note">Москва, координаты по ТЗ</p>
+        </div>
+    </nav>
+    <main class="weather-main">
+        <div class="container-fluid">
+            @RenderBody()
+        </div>
+    </main>
+    <footer class="weather-footer">
+        <div class="container-fluid text-center weather-footer-inner">
+            Источник данных: WeatherAPI.com
+        </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>
